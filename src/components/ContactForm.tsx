@@ -33,12 +33,12 @@ export function ContactForm({ interest = "", summary = "" }: { interest?: string
 
   if (state === "done")
     return (
-      <p role="status" className="rounded-2xl border border-cyan/40 bg-cyan/10 p-6 text-white">
+      <p role="status" className="rounded-xl border border-accent bg-accent/10 p-6 text-fg">
         {ENDPOINT ? "Thanks — your request is in. We'll reply with next steps shortly." : "Preview mode: the form works, but delivery isn't connected yet, so nothing was sent."}
       </p>
     );
 
-  const field = "mt-1 w-full rounded-lg border border-white/15 bg-ink-2 px-4 py-3 text-white placeholder:text-slate-soft focus:border-cyan";
+  const field = "mt-1 w-full rounded-lg border border-line bg-surface px-4 py-3 text-fg placeholder:text-muted focus:border-accent";
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
@@ -59,7 +59,7 @@ export function ContactForm({ interest = "", summary = "" }: { interest?: string
       </label>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       {state === "error" && <p role="alert" className="text-sm text-red-400">{err}</p>}
-      <button disabled={state === "sending"} className="rounded-full bg-cyan px-6 py-3 font-semibold text-ink transition hover:bg-white disabled:opacity-60">
+      <button disabled={state === "sending"} className="rounded-full bg-fg px-6 py-3 font-semibold text-bg transition hover:bg-accent disabled:opacity-60">
         {state === "sending" ? "Sending…" : "Send request"}
       </button>
     </form>

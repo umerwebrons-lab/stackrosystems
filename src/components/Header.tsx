@@ -2,34 +2,38 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import { site } from "@/lib/site";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-ink/80 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">
         <Link href="/" aria-label="Stackro Systems home" onClick={() => setOpen(false)}>
-          <Logo tone="dark" height={30} priority />
+          <Logo height={30} priority />
         </Link>
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-9 md:flex">
           {site.nav.map((n) => (
-            <Link key={n.href} href={n.href} className="text-sm text-slate-soft transition hover:text-white">{n.label}</Link>
+            <Link key={n.href} href={n.href} className="link-line text-[15px] text-fg/80 transition hover:text-fg">{n.label}</Link>
           ))}
-          <Link href="/contact" className="rounded-full bg-cyan px-4 py-2 text-sm font-semibold text-ink transition hover:bg-white">Get a proposal</Link>
         </nav>
-        <button className="md:hidden rounded p-2 text-white" aria-expanded={open} aria-controls="mobile-nav" aria-label="Toggle menu" onClick={() => setOpen(!open)}>
-          <span className="block h-0.5 w-6 bg-white" /><span className="mt-1.5 block h-0.5 w-4 bg-white" /><span className="mt-1.5 block h-0.5 w-5 bg-white" />
-        </button>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <Link href="/contact" className="hidden rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition hover:bg-accent md:inline-block">Start a project</Link>
+          <button className="grid h-9 w-9 place-items-center rounded-full border border-line md:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label="Toggle menu" onClick={() => setOpen(!open)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>{open ? <path d="M5 5l14 14M19 5L5 19" /> : <path d="M4 8h16M4 16h16" />}</svg>
+          </button>
+        </div>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-white/10 bg-ink px-5 py-6 md:hidden">
-          <div className="mb-6"><Logo layout="stacked" tone="dark" height={90} /></div>
-          <ul className="space-y-4">
-            {[...site.nav, { href: "/contact", label: "Get a proposal" }].map((n) => (
-              <li key={n.href}><Link href={n.href} onClick={() => setOpen(false)} className="block text-lg text-white">{n.label}</Link></li>
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-bg px-6 pb-8 pt-6 md:hidden">
+          <ul className="divide-y divide-line">
+            {[...site.nav, { href: "/contact", label: "Start a project" }].map((n) => (
+              <li key={n.href}><Link href={n.href} onClick={() => setOpen(false)} className="display block py-4 text-3xl">{n.label}</Link></li>
             ))}
           </ul>
+          <div className="mt-8"><Logo layout="stacked" height={84} /></div>
         </nav>
       )}
     </header>

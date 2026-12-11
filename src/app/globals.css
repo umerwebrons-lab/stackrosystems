@@ -1,39 +1,69 @@
 @import "tailwindcss";
 
-/* Design tokens extracted from the Stackro logo kit */
-@theme {
-  --color-ink: #0a0b10;
-  --color-ink-2: #12141c;
-  --color-ink-3: #1b1e2a;
-  --color-mist: #f3f6fd;
-  --color-slate: #4b5278;
-  --color-slate-soft: #8e94b8;
-  --color-cyan: #22d3ee;
-  --color-cyan-deep: #06b6d4;
-  --color-sky: #38bdf8;
-  --color-indigo: #6366f1;
-  --color-indigo-deep: #4f46e5;
-  --color-violet: #8b7cf8;
-  --color-purple: #a78bfa;
-  --color-purple-deep: #8b5cf6;
-  --font-sans: var(--font-grotesk), system-ui, sans-serif;
-  --font-mono: var(--font-jb-mono), ui-monospace, monospace;
+/* Semantic tokens. Brand colours come from the logo kit (ink, indigo, cyan);
+   each theme picks the logo-appropriate shade. */
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #eeede7;
+  --fg: #0a0b10;
+  --muted: #5a5f78;
+  --line: rgba(10, 11, 16, 0.14);
+  --accent: #4f46e5;
+  --inverse-bg: #0a0b10;
+  --inverse-fg: #f3f2ee;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0a0b10;
+  --surface: #12141c;
+  --surface-2: #181b26;
+  --fg: #f1f0ec;
+  --muted: #9a9fba;
+  --line: rgba(255, 255, 255, 0.14);
+  --accent: #22d3ee;
+  --inverse-bg: #f3f2ee;
+  --inverse-fg: #0a0b10;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-inverse-bg: var(--inverse-bg);
+  --color-inverse-fg: var(--inverse-fg);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-serif), Georgia, serif;
 }
 
 html { scroll-behavior: smooth; }
-body { background: var(--color-ink); color: var(--color-mist); font-family: var(--font-sans); }
-::selection { background: var(--color-indigo); color: white; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; transition: background-color .3s, color .3s; }
+::selection { background: var(--accent); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.grad-text {
-  background: linear-gradient(90deg, var(--color-cyan), var(--color-indigo), var(--color-purple));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+.display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; }
+.eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+/* Logo variants swap with the theme (no flash, no hydration mismatch) */
+[data-theme="dark"] .logo-for-light { display: none; }
+:root:not([data-theme="dark"]) .logo-for-dark { display: none; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.img-zoom { overflow: hidden; }
+.img-zoom img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.img-zoom:hover img { transform: scale(1.035); }
+.link-line { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s; }
+.link-line:hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .img-zoom img { transition: none; }
 }
-.grid-bg {
-  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
-}
-@keyframes bar-in { from { transform: translateX(-24px); opacity: 0 } to { transform: none; opacity: 1 } }
-.bar-in { animation: bar-in .7s cubic-bezier(.2,.8,.2,1) both; }
-@media (prefers-reduced-motion: reduce) { .bar-in { animation: none } html { scroll-behavior: auto } }
-:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
