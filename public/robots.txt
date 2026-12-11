@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://umerwebrons-lab.github.io/stackrosystems/sitemap.xml

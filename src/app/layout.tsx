@@ -8,12 +8,14 @@ import { site } from "@/lib/site";
 const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"] });
 const jb = JetBrains_Mono({ variable: "--font-jb-mono", subsets: ["latin"] });
 
+const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} — ${site.tagline}`, template: `%s | ${site.name}` },
   description: site.description,
-  icons: { icon: [{ url: "/brand/icon-color-light-bg-128.png", sizes: "128x128" }], apple: "/brand/icon-color-light-bg-256.png" },
-  openGraph: { title: site.name, description: site.description, siteName: site.name, type: "website", images: ["/brand/stacked-color-light-bg-1600.png"] },
+  icons: { icon: [{ url: `${bp}/brand/icon-color-light-bg-128.png`, sizes: "128x128" }], apple: `${bp}/brand/icon-color-light-bg-256.png` },
+  openGraph: { title: site.name, description: site.description, siteName: site.name, type: "website", images: [`${site.url}/brand/stacked-color-light-bg-1600.png`] },
 };
 export const viewport: Viewport = { themeColor: "#0a0b10" };
 

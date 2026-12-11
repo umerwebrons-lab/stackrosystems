@@ -1,5 +1,15 @@
 "use client";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+
+// Set NEXT_PUBLIC_FORM_ENDPOINT (e.g. a Formspree/Basin URL) to deliver submissions.
+// Without it the form runs in demo mode and nothing is sent. See docs/OWNER-APPROVALS.md.
+const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+
+export function PrefilledForm() {
+  const sp = useSearchParams();
+  return <ContactForm interest={sp.get("interest") ?? ""} summary={(sp.get("summary") ?? "").slice(0, 1000)} />;
+}
 
 export function ContactForm({ interest = "", summary = "" }: { interest?: string; summary?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -7,12 +17,13 @@ export function ContactForm({ interest = "", summary = "" }: { interest?: string
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setState("sending");
     const data = Object.fromEntries(new FormData(e.currentTarget));
+    if (data.website) return setState("done"); // honeypot
+    if (!ENDPOINT) return setState("done");
+    setState("sending");
     try {
-      const r = await fetch("/api/proposal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error ?? "Something went wrong");
+      const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error("Could not send your request. Please try again.");
       setState("done");
     } catch (x) {
       setErr(x instanceof Error ? x.message : "Something went wrong");
@@ -21,7 +32,11 @@ export function ContactForm({ interest = "", summary = "" }: { interest?: string
   }
 
   if (state === "done")
-    return <p role="status" className="rounded-2xl border border-cyan/40 bg-cyan/10 p-6 text-white">Thanks — your request is in. We&apos;ll reply with next steps shortly.</p>;
+    return (
+      <p role="status" className="rounded-2xl border border-cyan/40 bg-cyan/10 p-6 text-white">
+        {ENDPOINT ? "Thanks — your request is in. We'll reply with next steps shortly." : "Preview mode: the form works, but delivery isn't connected yet, so nothing was sent."}
+      </p>
+    );
 
   const field = "mt-1 w-full rounded-lg border border-white/15 bg-ink-2 px-4 py-3 text-white placeholder:text-slate-soft focus:border-cyan";
   return (

@@ -1,4 +1,5 @@
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- static export; pre-optimised brand PNGs */
+
 
 type Layout = "horizontal" | "stacked" | "icon";
 /** dark = placed on a dark surface, light = placed on a light surface, mono/white = single-colour contexts */
@@ -22,7 +23,7 @@ const ratio: Record<string, number> = {
 export function logoSrc(layout: Layout, tone: Tone, tagline = false) {
   const key = layout === "horizontal" && tagline ? "horizontal-tagline" : layout;
   const size = key === "icon" ? 512 : key === "horizontal-tagline" ? 1200 : 800;
-  return { src: `/brand/${key}-${toneFile[tone]}-${size}.png`, key };
+  return { src: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/${key}-${toneFile[tone]}-${size}.png`, key };
 }
 
 interface Props {
@@ -40,6 +41,6 @@ export function Logo({ layout = "horizontal", tone = "dark", tagline = false, he
   const { src, key } = logoSrc(layout, tone, tagline);
   const w = Math.round(height * ratio[key]);
   return (
-    <Image src={src} alt="Stackro Systems" width={w} height={height} priority={priority} className={className} style={{ height, width: "auto" }} />
+    <img src={src} alt="Stackro Systems" width={w} height={height} fetchPriority={priority ? "high" : undefined} className={className} style={{ height, width: "auto" }} />
   );
 }
