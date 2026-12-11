@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Design tokens extracted from the Stackro logo kit */
+@theme {
+  --color-ink: #0a0b10;
+  --color-ink-2: #12141c;
+  --color-ink-3: #1b1e2a;
+  --color-mist: #f3f6fd;
+  --color-slate: #4b5278;
+  --color-slate-soft: #8e94b8;
+  --color-cyan: #22d3ee;
+  --color-cyan-deep: #06b6d4;
+  --color-sky: #38bdf8;
+  --color-indigo: #6366f1;
+  --color-indigo-deep: #4f46e5;
+  --color-violet: #8b7cf8;
+  --color-purple: #a78bfa;
+  --color-purple-deep: #8b5cf6;
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jb-mono), ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-ink); color: var(--color-mist); font-family: var(--font-sans); }
+::selection { background: var(--color-indigo); color: white; }
+
+.grad-text {
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-indigo), var(--color-purple));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.grid-bg {
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+}
+@keyframes bar-in { from { transform: translateX(-24px); opacity: 0 } to { transform: none; opacity: 1 } }
+.bar-in { animation: bar-in .7s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .bar-in { animation: none } html { scroll-behavior: auto } }
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
