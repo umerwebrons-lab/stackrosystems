@@ -8,3 +8,4 @@
 6. **Fonts** — Space Grotesk / JetBrains Mono are stand-ins for the logo typography.
 7. No services beyond brief §3 have been published. The brief text was truncated after "The logo" (§5); later sections were not available.
 8. `public/robots.txt` and `public/sitemap.xml` are static and point at the GitHub Pages URL; update them when the production domain is set.
+9. **Showcase interfaces** (CRM, SaaS analytics, mobile apps, POS) are in-house concept demos with fictional business names, labelled on the site as "not client work". Replace with real case studies once clients approve publication.

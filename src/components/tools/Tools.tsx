@@ -66,7 +66,7 @@ export function FormationCompare() {
         ))}
       </div>
       <fieldset className="mt-6">
-        <legend className="mb-3 eyebrow !text-accent">Optional extras</legend>
+        <legend className="mb-3 text-[15px] font-semibold">Optional extras</legend>
         <div className="flex flex-wrap gap-3">
           {launchExtras.map((o) => (
             <label key={o.id} className={`cursor-pointer rounded-full border px-4 py-2 text-sm ${extras.includes(o.id) ? "border-accent bg-accent/10 text-fg" : "border-line text-fg/80"}`}>

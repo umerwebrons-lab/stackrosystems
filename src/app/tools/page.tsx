@@ -5,9 +5,8 @@ export const metadata: Metadata = { title: "Planning tools", description: "Estim
 
 export default function ToolsPage() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
-      <p className="eyebrow">Planning tools</p>
-      <h1 className="display mt-4 max-w-3xl text-5xl leading-[1] md:text-7xl">Design your own <em>package.</em></h1>
+    <div className="mx-auto max-w-[90rem] px-6 py-20 md:py-28">
+            <h1 className="display max-w-3xl text-[clamp(3rem,7vw,6.5rem)]">Design your own package.</h1>
       <p className="mt-6 max-w-xl text-lg text-muted">Interactive planners for each Stackro discipline. Ranges are indicative; every engagement is confirmed in a written proposal.</p>
       <div className="mt-16"><ToolTabs /></div>
     </div>

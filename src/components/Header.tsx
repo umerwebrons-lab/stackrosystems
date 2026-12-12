@@ -9,7 +9,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">
+      <div className="mx-auto flex h-[72px] max-w-[90rem] items-center justify-between px-6">
         <Link href="/" aria-label="Stackro Systems home" onClick={() => setOpen(false)}>
           <Logo height={30} priority />
         </Link>

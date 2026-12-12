@@ -51,7 +51,7 @@ export function RangeBuilder({ title, subtitle, groups, factors, unit = "", vert
         </div>
         {groups.map((g) => (
           <fieldset key={g.key}>
-            <legend className="mb-3 eyebrow !text-accent">{g.title}</legend>
+            <legend className="mb-3 text-[15px] font-semibold">{g.title}</legend>
             <div className="grid gap-3 sm:grid-cols-2">
               {g.options.map((o) => {
                 const on = sel[g.key].includes(o.id);
@@ -70,7 +70,7 @@ export function RangeBuilder({ title, subtitle, groups, factors, unit = "", vert
         ))}
         {factors && (
           <fieldset>
-            <legend className="mb-3 eyebrow !text-accent">Scope</legend>
+            <legend className="mb-3 text-[15px] font-semibold">Scope</legend>
             <div className="flex flex-wrap gap-3">
               {factors.map((f) => (
                 <label key={f.id} className={`cursor-pointer rounded-full border px-5 py-2 text-sm transition ${factor === f.id ? "border-fg bg-fg text-bg" : "border-line text-fg hover:border-fg/40"}`}>

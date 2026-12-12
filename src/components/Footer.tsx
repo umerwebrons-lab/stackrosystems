@@ -6,7 +6,7 @@ import { verticals } from "@/data/services";
 export function Footer() {
   return (
     <footer className="border-t border-line bg-surface">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-[90rem] gap-12 px-6 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <Logo tagline height={56} />
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted">{site.description}</p>
@@ -26,7 +26,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto max-w-7xl px-6 py-6 text-xs text-muted">© Stackro Systems. Business formation services are administrative assistance and are not legal or tax advice.</p>
+        <p className="mx-auto max-w-[90rem] px-6 py-6 text-xs text-muted">© Stackro Systems. Business formation services are administrative assistance and are not legal or tax advice.</p>
       </div>
     </footer>
   );
