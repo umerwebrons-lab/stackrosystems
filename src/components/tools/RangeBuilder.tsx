@@ -83,7 +83,7 @@ export function RangeBuilder({ title, subtitle, groups, factors, unit = "", vert
       <aside className="window h-fit p-6 lg:sticky lg:top-24" aria-live="polite">
         <p className="label">Indicative estimate</p>
         <p className="mt-3 text-[1.7rem] font-medium leading-tight tracking-tight tabular-nums">{hi ? `${fmt(lo)} to ${fmt(hi)}` : "Nothing selected yet"}</p>
-        {unit && <p className="text-sm text-muted">{unit}</p>}
+        {unit && hi > 0 && <p className="text-sm text-muted">{unit}</p>}
         <ul className="mt-5 space-y-1 text-sm text-fg/80">
           {lines.length ? lines.map((l) => <li key={l}>{l}</li>) : <li className="text-muted">Select options to begin.</li>}
         </ul>

@@ -13,3 +13,5 @@
 11. **Commitments made in the copy** that you must be able to keep: the client owns code, designs and accounts; releases every two weeks; new system run beside the old one; monthly report; fixed scope and written price; every automated step logged; a person replies to each enquiry.
 12. **"Book a process review"** is now the main call to action. The copy does not say whether it is free. Decide, then add it.
 13. **Cost of manual work planner** multiplies the visitor's own figures over 46 working weeks. It promises no saving.
+14. **Failure demo** on the home page shows queues, retries, alerts, duplicate checks and scaling limits. Build these into delivered systems, or remove the matching scenario.
+15. **System designer** outlines come from fixed rules in `src/data/blueprint.ts`. They give no price or timescale.

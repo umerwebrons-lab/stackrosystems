@@ -1,9 +1,11 @@
 "use client";
 import { useState } from "react";
 import { SavingsCalculator } from "./SavingsCalculator";
+import { SystemDesigner } from "./SystemDesigner";
 import { BuildEstimator, FormationCompare, GrowBundle } from "./Tools";
 
 const tabs = [
+  { id: "design", label: "System designer", el: <SystemDesigner /> },
   { id: "time", label: "Cost of manual work", el: <SavingsCalculator /> },
   { id: "build", label: "Software estimate", el: <BuildEstimator /> },
   { id: "launch", label: "US or UK company", el: <FormationCompare /> },
@@ -11,7 +13,7 @@ const tabs = [
 ];
 
 export function ToolTabs() {
-  const [tab, setTab] = useState("time");
+  const [tab, setTab] = useState("design");
   return (
     <div>
       <div role="tablist" aria-label="Planners" className="no-scrollbar mb-10 flex gap-7 overflow-x-auto border-b border-line">

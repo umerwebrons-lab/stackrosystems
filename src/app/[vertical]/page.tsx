@@ -6,7 +6,7 @@ import { verticalMedia } from "@/data/media";
 import { Photo } from "@/components/Photo";
 import { BuildEstimator, FormationCompare, GrowBundle } from "@/components/tools/Tools";
 import { Products } from "@/components/showcase/Products";
-import { Departments } from "@/components/system/Departments";
+import { SystemDesigner } from "@/components/tools/SystemDesigner";
 
 export const generateStaticParams = () => verticals.map((v) => ({ vertical: v.id }));
 
@@ -58,7 +58,7 @@ export default async function VerticalPage({ params }: PageProps<"/[vertical]">)
 
       {v.id === "build" && (
         <>
-          <section className="border-t border-line"><div className="wrap section"><h2 className="t2 mb-12 max-w-[18ch]">Where to look for automation first</h2><Departments /></div></section>
+          <section className="border-t border-line"><div className="wrap section"><h2 className="t2">Design your system</h2><p className="lede mb-12 mt-5">Describe one process. The outline on the right shows what we would build for it.</p><SystemDesigner /></div></section>
           <section className="border-t border-line"><div className="wrap section"><h2 className="t2 mb-10 max-w-[18ch]">Interfaces you can try now</h2><Products /></div></section>
         </>
       )}

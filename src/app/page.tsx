@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LiveSystem } from "@/components/system/LiveSystem";
 import { LayerStack } from "@/components/system/LayerStack";
+import { FailureLab } from "@/components/system/FailureLab";
 import { Departments } from "@/components/system/Departments";
 import { SavingsCalculator } from "@/components/tools/SavingsCalculator";
 import { Products } from "@/components/showcase/Products";
@@ -49,6 +50,16 @@ export default function Home() {
       </section>
 
       <section className="border-y border-line bg-subtle" aria-labelledby="layers"><LayerStack /></section>
+
+      <section className="border-b border-line" aria-labelledby="failure">
+        <div className="wrap section">
+          <div className="mb-12 grid gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
+            <h2 id="failure" className="t2 max-w-[18ch]">Designed for the day something breaks</h2>
+            <p className="lede">Automation is easy when everything works. Pick a problem and see how a well-designed system handles it. This is a simulation.</p>
+          </div>
+          <FailureLab />
+        </div>
+      </section>
 
       <section id="cost" className="wrap section scroll-mt-10" aria-labelledby="cost-h">
         <h2 id="cost-h" className="t2 max-w-[20ch]">What does one manual process cost you?</h2>
@@ -116,7 +127,10 @@ export default function Home() {
         <div className="wrap section">
           <h2 className="t1 max-w-[17ch]">Show us the task your team dreads</h2>
           <p className="lede mt-6">Describe it in a few lines. We’ll tell you whether it can be automated, and what we would do first.</p>
-          <Link href="/contact" className="btn btn-solid mt-8">Book a process review</Link>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/contact" className="btn btn-solid">Book a process review</Link>
+            <Link href="/tools" className="btn btn-line">Design your system first</Link>
+          </div>
         </div>
       </section>
     </>

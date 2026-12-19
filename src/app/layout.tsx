@@ -15,11 +15,14 @@ export const metadata: Metadata = {
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
   icons: { icon: [{ url: `${bp}/brand/icon-color-light-bg-128.png`, sizes: "128x128" }], apple: `${bp}/brand/icon-color-light-bg-256.png` },
-  openGraph: { title: site.name, description: site.description, siteName: site.name, type: "website", images: [`${site.url}/brand/stacked-color-light-bg-1600.png`] },
+  openGraph: { title: site.name, description: site.description, siteName: site.name, type: "website", images: [{ url: `${site.url}/brand/social-card.png`, width: 1200, height: 630, alt: site.title }] },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = {
   themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#0b0c10" }],
 };
+
+const orgData = JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, description: site.description, logo: `${site.url}/brand/icon-color-light-bg-512.png`, slogan: site.tagline });
 
 // Runs before first paint: applies saved or system theme so there is no flash.
 const themeInit = `try{var t=localStorage.getItem("theme");if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}`;
@@ -33,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: orgData }} />
       </body>
     </html>
   );
