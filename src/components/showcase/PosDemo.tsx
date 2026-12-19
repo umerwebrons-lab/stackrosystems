@@ -25,7 +25,7 @@ export function PosDemo() {
     <div className="ui grid h-full w-full grid-cols-[1fr_15rem]">
       <div className="flex min-w-0 flex-col p-4">
         <div className="mb-3 flex items-center justify-between">
-          <div className="font-semibold">Table 12 · 3 guests</div>
+          <div className="font-semibold">Table 12, 3 guests</div>
           <div className="ui-muted text-[12px]">Olive &amp; Ash Kitchen</div>
         </div>
         <div className="mb-3 flex gap-1.5" role="tablist" aria-label="Menu category">
@@ -37,7 +37,7 @@ export function PosDemo() {
         </div>
         <div className="grid flex-1 grid-cols-3 gap-2">
           {MENU[cat].map(([name, price]) => (
-            <button key={name} type="button" onClick={() => add(name, price)} className="ui-soft flex flex-col justify-between rounded-xl p-3 text-left transition active:scale-95">
+            <button key={name} type="button" onClick={() => add(name, price)} className="ui-soft flex flex-col justify-between rounded-lg p-3 text-left transition active:scale-95">
               <span className="text-[12px] font-medium leading-tight">{name}</span>
               <span className="ui-muted text-[12px] tabular-nums">${price}.00</span>
             </button>
@@ -61,7 +61,7 @@ export function PosDemo() {
           <div className="ui-muted flex justify-between"><span>Tax 8%</span><span>${tax.toFixed(2)}</span></div>
           <div className="flex justify-between text-[15px] font-semibold"><span>Total</span><span>${(sub + tax).toFixed(2)}</span></div>
         </div>
-        <button type="button" className="mt-3 rounded-xl py-2.5 text-[13px] font-semibold text-white" style={{ background: "var(--c3)" }}>Charge ${(sub + tax).toFixed(2)}</button>
+        <button type="button" className="mt-3 rounded-lg py-2.5 text-[13px] font-semibold text-white" style={{ background: "var(--c3)" }}>Charge ${(sub + tax).toFixed(2)}</button>
       </div>
     </div>
   );

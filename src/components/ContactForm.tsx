@@ -33,33 +33,34 @@ export function ContactForm({ interest = "", summary = "" }: { interest?: string
 
   if (state === "done")
     return (
-      <p role="status" className="rounded-xl border border-accent bg-accent/10 p-6 text-fg">
-        {ENDPOINT ? "Thanks — your request is in. We'll reply with next steps shortly." : "Preview mode: the form works, but delivery isn't connected yet, so nothing was sent."}
+      <p role="status" className="rounded-lg bg-accent-soft p-6">
+        {ENDPOINT ? "Your request is in. We'll reply by email with next steps." : "This is a preview of the site. The form isn't connected yet, so nothing was sent."}
       </p>
     );
 
-  const field = "mt-1 w-full rounded-lg border border-line bg-surface px-4 py-3 text-fg placeholder:text-muted focus:border-accent";
+  const field = "field mt-1.5 text-base font-normal placeholder:text-muted";
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="text-sm">Name<input required name="name" autoComplete="name" className={field} /></label>
-        <label className="text-sm">Email<input required type="email" name="email" autoComplete="email" className={field} /></label>
+        <label className="text-sm font-medium">Name<input required name="name" autoComplete="name" className={field} /></label>
+        <label className="text-sm font-medium">Email<input required type="email" name="email" autoComplete="email" className={field} /></label>
       </div>
-      <label className="block text-sm">Company (optional)<input name="company" autoComplete="organization" className={field} /></label>
-      <label className="block text-sm">I&apos;m interested in
-        <select name="interest" defaultValue={interest || "build"} className={field}>
-          <option value="build">Stackro Build — technology</option>
-          <option value="launch">Stackro Launch — business formation</option>
-          <option value="grow">Stackro Grow — marketing</option>
+      <label className="block text-sm font-medium">Company (optional)<input name="company" autoComplete="organization" className={field} /></label>
+      <label className="block text-sm font-medium">What do you need?
+        <select name="interest" defaultValue={interest || "automation"} className={field}>
+          <option value="automation">Automate a process</option>
+          <option value="build">Build software, an app or a website</option>
+          <option value="launch">Form a company</option>
+          <option value="grow">Digital marketing</option>
           <option value="multiple">More than one</option>
         </select>
       </label>
-      <label className="block text-sm">Tell us about your project
-        <textarea required name="message" rows={6} defaultValue={summary} className={field} />
+      <label className="block text-sm font-medium">What should we know?
+        <textarea required name="message" rows={7} defaultValue={summary} placeholder="For example: every Monday two people copy orders from email into our stock spreadsheet." className={field} />
       </label>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      {state === "error" && <p role="alert" className="text-sm text-red-400">{err}</p>}
-      <button disabled={state === "sending"} className="rounded-full bg-fg px-6 py-3 font-semibold text-bg transition hover:bg-accent disabled:opacity-60">
+      {state === "error" && <p role="alert" className="text-sm text-warn">{err}</p>}
+      <button disabled={state === "sending"} className="btn btn-solid disabled:opacity-60">
         {state === "sending" ? "Sending…" : "Send request"}
       </button>
     </form>

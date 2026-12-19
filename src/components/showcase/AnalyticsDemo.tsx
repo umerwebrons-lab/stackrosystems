@@ -64,7 +64,7 @@ export function AnalyticsDemo() {
         <div className="ui-line ui-muted grid grid-cols-[1.6fr_1fr_1fr] border-b pb-1.5 text-[11px]"><span>Customer</span><span>Plan</span><span className="text-right">MRR</span></div>
         {[["Fernhill Clinics", "Scale", 1290], ["Brightside Logistics", "Growth", 640], ["Atlas Fitness Clubs", "Growth", 590]].map(([c, p, m]) => (
           <div key={c} className="ui-line grid grid-cols-[1.6fr_1fr_1fr] border-b py-2 text-[12px] last:border-0">
-            <span className="truncate">{c}</span><span className="ui-muted">{p}</span><span className="text-right tabular-nums">${m}</span>
+            <span className="truncate">{c}</span><span className="ui-muted">{p}</span><span className="text-right tabular-nums">${m.toLocaleString("en-US")}</span>
           </div>
         ))}
       </div>

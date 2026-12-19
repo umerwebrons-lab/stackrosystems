@@ -1,23 +1,27 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PrefilledForm } from "@/components/ContactForm";
-import { Photo } from "@/components/Photo";
 
-export const metadata: Metadata = { title: "Start a project", description: "Tell us what you want to build, launch or grow.", alternates: { canonical: "/contact" } };
+export const metadata: Metadata = { title: "Book a process review", description: "Describe a task your team repeats. We’ll tell you whether it can be automated and what we would do first.", alternates: { canonical: "/contact" } };
+
+const next = [
+  { t: "We read it", d: "A person reads what you send and replies by email, with questions if we have any." },
+  { t: "We talk it through", d: "You walk us through the process on a call. Screen sharing helps." },
+  { t: "You get an answer", d: "We tell you whether it’s worth automating, what we would build first and what it would cost." },
+];
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto grid max-w-[90rem] gap-14 px-6 py-20 md:grid-cols-12 md:py-28">
-      <div className="md:col-span-7">
-                <h1 className="display text-[clamp(3rem,6.5vw,6rem)]">Tell us what you’re building.</h1>
-        <p className="mb-12 mt-6 max-w-lg text-lg text-muted">A few lines is plenty. If you used one of our planners, your estimate is already filled in below.</p>
-        <Suspense fallback={null}><PrefilledForm /></Suspense>
+    <div className="wrap grid gap-14 py-14 md:py-20 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
+      <div>
+        <h1 className="t1 max-w-[12ch]">Show us what takes too long</h1>
+        <p className="lede mt-6">A few lines is plenty. If you used a planner, your numbers are already in the form.</p>
+        <h2 className="mt-14 font-medium">What happens next</h2>
+        <ol className="mt-4 max-w-[30rem]">
+          {next.map((s, i) => <li key={s.t} className="grid grid-cols-[1.75rem_1fr] border-t border-line py-4"><span className="text-muted tabular-nums">{i + 1}</span><div><h3 className="font-medium">{s.t}</h3><p className="text-muted">{s.d}</p></div></li>)}
+        </ol>
       </div>
-      <div className="hidden md:col-span-5 md:block">
-        <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-2xl">
-          <Photo name="launch-handshake" alt="Two partners meeting in a bright modern office" w={1600} h={1067} />
-        </div>
-      </div>
+      <div className="window h-fit p-6 md:p-9"><Suspense fallback={null}><PrefilledForm /></Suspense></div>
     </div>
   );
 }

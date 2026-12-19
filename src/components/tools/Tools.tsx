@@ -10,7 +10,7 @@ export function BuildEstimator() {
   return (
     <RangeBuilder
       title="Build estimator"
-      subtitle="Choose what you need built; see a planning range instantly."
+      subtitle="Choose what you need built. The planning range updates as you go."
       vertical="build"
       disclaimer={DISC}
       factors={complexity}
@@ -26,7 +26,7 @@ export function GrowBundle() {
   return (
     <RangeBuilder
       title="Social media bundle"
-      subtitle="Personalise a monthly marketing bundle."
+      subtitle="Choose the platforms and services you want each month."
       vertical="grow"
       unit="per month, excluding ad spend"
       disclaimer={DISC}
@@ -44,32 +44,30 @@ export function FormationCompare() {
   const toggle = (id: string) => setExtras((e) => (e.includes(id) ? e.filter((x) => x !== id) : [...e, id]));
   return (
     <div>
-      <h3 className="text-2xl font-semibold text-fg">Compare formation options</h3>
-      <p className="mt-1 text-muted">US LLC or UK LTD — side by side.</p>
-      <div className="mt-6 grid gap-5 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
         {formations.map((f) => (
-          <article key={f.id} className="rounded-xl border border-line bg-surface p-6">
-            <p className="eyebrow">{f.jurisdiction}</p>
-            <h4 className="mt-2 text-xl font-semibold text-fg">{f.name}</h4>
+          <article key={f.id} className="rounded-xl border border-line bg-surface p-6 md:p-8">
+            <p className="label">{f.jurisdiction}</p>
+            <h3 className="mt-1 text-2xl font-medium tracking-tight">{f.name}</h3>
             <p className="mt-2 text-sm text-muted">{f.summary}</p>
-            <p className="mt-4 text-2xl font-semibold text-fg">{fmt(f.serviceFee[0] + ex0)} – {fmt(f.serviceFee[1] + ex1)}</p>
+            <p className="mt-5 text-2xl font-medium tracking-tight tabular-nums">{fmt(f.serviceFee[0] + ex0)} to {fmt(f.serviceFee[1] + ex1)}</p>
             <p className="text-xs text-muted">Stackro service fee estimate; government filing fees are separate and vary.</p>
-            <h5 className="mt-5 text-sm font-semibold text-fg">Best for</h5>
-            <ul className="mt-1 space-y-1 text-sm text-fg/80">{f.bestFor.map((b) => <li key={b}>— {b}</li>)}</ul>
-            <h5 className="mt-4 text-sm font-semibold text-fg">Consider</h5>
-            <ul className="mt-1 space-y-1 text-sm text-fg/80">{f.considerations.map((b) => <li key={b}>— {b}</li>)}</ul>
+            <h4 className="mt-5 text-sm font-semibold text-fg">Best for</h4>
+            <ul className="mt-2 text-sm text-muted">{f.bestFor.map((b) => <li key={b} className="border-t border-line py-1.5">{b}</li>)}</ul>
+            <h4 className="mt-4 text-sm font-semibold text-fg">Consider</h4>
+            <ul className="mt-2 text-sm text-muted">{f.considerations.map((b) => <li key={b} className="border-t border-line py-1.5">{b}</li>)}</ul>
             <p className="mt-4 text-sm text-muted">Timeline: {f.timeline}</p>
-            <Link href={{ pathname: "/contact", query: { interest: "launch", summary: `${f.name} formation + ${extras.length} extras — indicative ${fmt(f.serviceFee[0] + ex0)}–${fmt(f.serviceFee[1] + ex1)}` } }} className="mt-5 inline-block rounded-full bg-fg px-5 py-2 text-sm font-semibold text-bg hover:bg-accent">
+            <Link href={{ pathname: "/contact", query: { interest: "launch", summary: `${f.name} formation + ${extras.length} extras, planning range ${fmt(f.serviceFee[0] + ex0)} to ${fmt(f.serviceFee[1] + ex1)}` } }} className="mt-5 btn btn-solid">
               Start {f.name} enquiry
             </Link>
           </article>
         ))}
       </div>
       <fieldset className="mt-6">
-        <legend className="mb-3 text-[15px] font-semibold">Optional extras</legend>
+        <legend className="mb-3 font-medium">Optional extras</legend>
         <div className="flex flex-wrap gap-3">
           {launchExtras.map((o) => (
-            <label key={o.id} className={`cursor-pointer rounded-full border px-4 py-2 text-sm ${extras.includes(o.id) ? "border-accent bg-accent/10 text-fg" : "border-line text-fg/80"}`}>
+            <label key={o.id} className={`rounded-lg border px-4 py-2 text-sm has-focus-visible:outline-2 has-focus-visible:outline-accent ${extras.includes(o.id) ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface hover:border-line-strong"}`}>
               <input type="checkbox" className="sr-only" checked={extras.includes(o.id)} onChange={() => toggle(o.id)} />
               {o.label}{o.hint ? ` (${o.hint.toLowerCase()})` : ""}
             </label>

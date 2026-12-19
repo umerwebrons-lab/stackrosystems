@@ -40,23 +40,20 @@ export function RangeBuilder({ title, subtitle, groups, factors, unit = "", vert
     return { lo: Math.round((lo * f) / 10) * 10, hi: Math.round((hi * f) / 10) * 10, lines };
   }, [sel, factor, groups, factors]);
 
-  const summary = `${title}: ${lines.join(", ") || "no options"}${factors ? ` (${factor})` : ""} — indicative ${fmt(lo)}–${fmt(hi)}${unit}`;
+  const summary = `${title}: ${lines.join(", ") || "no options"}${factors ? ` (${factor})` : ""}, planning range ${fmt(lo)} to ${fmt(hi)} ${unit}`;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
       <div className="space-y-8">
-        <div>
-          <h3 className="text-2xl font-semibold text-fg">{title}</h3>
-          {subtitle && <p className="mt-1 text-muted">{subtitle}</p>}
-        </div>
+        {subtitle && <p className="text-muted">{subtitle}</p>}
         {groups.map((g) => (
           <fieldset key={g.key}>
-            <legend className="mb-3 text-[15px] font-semibold">{g.title}</legend>
+            <legend className="mb-3 font-medium">{g.title}</legend>
             <div className="grid gap-3 sm:grid-cols-2">
               {g.options.map((o) => {
                 const on = sel[g.key].includes(o.id);
                 return (
-                  <label key={o.id} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${on ? "border-accent bg-accent/10" : "border-line bg-surface hover:border-fg/40"}`}>
+                  <label key={o.id} className={`flex items-start gap-3 rounded-lg border p-4 transition-colors ${on ? "border-accent bg-accent-soft" : "border-line bg-surface hover:border-line-strong"}`}>
                     <input type={g.mode === "single" ? "radio" : "checkbox"} name={g.key} checked={on} onChange={() => toggle(g, o.id)} className="mt-1 accent-[var(--accent)]" />
                     <span>
                       <span className="block font-medium text-fg">{o.label}</span>
@@ -70,10 +67,10 @@ export function RangeBuilder({ title, subtitle, groups, factors, unit = "", vert
         ))}
         {factors && (
           <fieldset>
-            <legend className="mb-3 text-[15px] font-semibold">Scope</legend>
+            <legend className="mb-3 font-medium">Scope</legend>
             <div className="flex flex-wrap gap-3">
               {factors.map((f) => (
-                <label key={f.id} className={`cursor-pointer rounded-full border px-5 py-2 text-sm transition ${factor === f.id ? "border-fg bg-fg text-bg" : "border-line text-fg hover:border-fg/40"}`}>
+                <label key={f.id} className={`rounded-lg border px-4 py-2 text-sm font-medium transition-colors has-focus-visible:outline-2 has-focus-visible:outline-accent ${factor === f.id ? "border-accent bg-accent-soft text-accent" : "border-line bg-surface hover:border-line-strong"}`}>
                   <input type="radio" name="scope" className="sr-only" checked={factor === f.id} onChange={() => setFactor(f.id)} />
                   {f.label}
                 </label>
@@ -83,14 +80,14 @@ export function RangeBuilder({ title, subtitle, groups, factors, unit = "", vert
         )}
       </div>
 
-      <aside className="h-fit rounded-xl border border-line bg-surface p-6 lg:sticky lg:top-24" aria-live="polite">
-        <p className="eyebrow">Indicative estimate</p>
-        <p className="mt-3 text-3xl font-semibold text-fg">{fmt(lo)} – {fmt(hi)}</p>
+      <aside className="window h-fit p-6 lg:sticky lg:top-24" aria-live="polite">
+        <p className="label">Indicative estimate</p>
+        <p className="mt-3 text-[1.7rem] font-medium leading-tight tracking-tight tabular-nums">{hi ? `${fmt(lo)} to ${fmt(hi)}` : "Nothing selected yet"}</p>
         {unit && <p className="text-sm text-muted">{unit}</p>}
         <ul className="mt-5 space-y-1 text-sm text-fg/80">
-          {lines.length ? lines.map((l) => <li key={l}>— {l}</li>) : <li className="text-muted">Select options to begin.</li>}
+          {lines.length ? lines.map((l) => <li key={l}>{l}</li>) : <li className="text-muted">Select options to begin.</li>}
         </ul>
-        <Link href={{ pathname: "/contact", query: { interest: vertical, summary } }} className="mt-6 block rounded-full bg-fg px-5 py-3 text-center font-semibold text-bg transition hover:bg-accent">
+        <Link href={{ pathname: "/contact", query: { interest: vertical, summary } }} className="btn btn-solid mt-6 w-full">
           Request this proposal
         </Link>
         <p className="mt-4 text-xs text-muted">{disclaimer}</p>

@@ -22,11 +22,15 @@ const seed: Deal[][] = [
   [{ id: 8, co: "Fernhill Clinics", value: 38600, owner: "SR", age: "today" }],
 ];
 
+// What the system does by itself when a deal reaches each stage.
+const AUTOMATION = ["", "call scheduled and a briefing note written for the owner", "proposal drafted from the call notes, ready to review", "invoice raised and onboarding tasks created"];
+
 const money = (n: number) => "$" + n.toLocaleString("en-US");
 
 /** Concept CRM: click a deal to move it to the next stage. */
 export function CrmDemo() {
   const [cols, setCols] = useState(seed);
+  const [note, setNote] = useState("Move a deal to see what the system does next");
   const [flash, setFlash] = useState<number | null>(null);
   const advance = (ci: number, id: number) => {
     if (ci === STAGES.length - 1) return;
@@ -37,6 +41,7 @@ export function CrmDemo() {
       next[ci + 1].unshift(d);
       return next;
     });
+    setNote(`${cols[ci].find((d) => d.id === id)?.co}: ${AUTOMATION[ci + 1]}`);
     setFlash(id);
     setTimeout(() => setFlash(null), 900);
   };
@@ -72,7 +77,7 @@ export function CrmDemo() {
               </div>
               {cols[ci].map((d) => (
                 <button key={d.id} type="button" onClick={() => advance(ci, d.id)} disabled={ci === 3}
-                  className="ui-line rounded-lg border bg-[inherit] p-2.5 text-left transition hover:-translate-y-0.5 disabled:cursor-default"
+                  className="ui-line rounded-lg border bg-[inherit] p-2.5 text-left transition-colors enabled:hover:border-accent disabled:cursor-default"
                   style={flash === d.id ? { boxShadow: `0 0 0 2px ${tone[ci]}` } : undefined}
                   aria-label={ci < 3 ? `Move ${d.co} to ${STAGES[ci + 1]}` : `${d.co}, won`}>
                   <div className="truncate text-[12px] font-medium">{d.co}</div>
@@ -87,6 +92,7 @@ export function CrmDemo() {
             </div>
           ))}
         </div>
+        <div className="ui-line ui-soft flex items-center gap-2.5 border-t px-5 py-3" aria-live="polite"><span className="h-2 w-2 shrink-0 rounded-full bg-live" /><span className="truncate"><b className="font-medium">Automation</b> <span className="ui-muted">{note}</span></span></div>
       </div>
     </div>
   );

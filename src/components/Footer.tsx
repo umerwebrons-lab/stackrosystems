@@ -1,33 +1,30 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { site } from "@/lib/site";
-import { verticals } from "@/data/services";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-surface">
-      <div className="mx-auto grid max-w-[90rem] gap-12 px-6 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
+    <footer className="border-t border-line">
+      <div className="wrap grid gap-12 py-16 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
-          <Logo tagline height={56} />
-          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted">{site.description}</p>
+          <Logo tagline height={48} />
+          <p className="mt-6 max-w-sm text-[15px] text-muted">{site.description}</p>
         </div>
-        <div>
-          <h2 className="eyebrow">Ecosystem</h2>
-          <ul className="mt-5 space-y-3 text-[15px]">
-            {verticals.map((v) => (<li key={v.id}><Link className="link-line" href={`/${v.id}`}>{v.name}</Link></li>))}
+        <nav aria-label="Services">
+          <h2 className="font-medium">Services</h2>
+          <ul className="mt-4 space-y-2.5 text-[15px] text-muted">
+            {site.nav.slice(0, 3).map((n) => <li key={n.href}><Link className="hover:text-fg" href={n.href}>{n.label}</Link></li>)}
           </ul>
-        </div>
-        <div>
-          <h2 className="eyebrow">Company</h2>
-          <ul className="mt-5 space-y-3 text-[15px]">
-            <li><Link className="link-line" href="/tools">Planning tools</Link></li>
-            <li><Link className="link-line" href="/contact">Start a project</Link></li>
+        </nav>
+        <nav aria-label="Get started">
+          <h2 className="font-medium">Get started</h2>
+          <ul className="mt-4 space-y-2.5 text-[15px] text-muted">
+            <li><Link className="hover:text-fg" href="/tools">Planners</Link></li>
+            <li><Link className="hover:text-fg" href="/contact">Book a process review</Link></li>
           </ul>
-        </div>
+        </nav>
       </div>
-      <div className="border-t border-line">
-        <p className="mx-auto max-w-[90rem] px-6 py-6 text-xs text-muted">© Stackro Systems. Business formation services are administrative assistance and are not legal or tax advice.</p>
-      </div>
+      <div className="wrap"><p className="border-t border-line py-6 text-[13px] text-muted">© Stackro Systems. Company formation services are administrative assistance, not legal or tax advice.</p></div>
     </footer>
   );
 }
